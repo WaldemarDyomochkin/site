@@ -9,7 +9,9 @@
     <div class="cards-grid">
         @foreach ($services as $service)
             <div class="card">
-                <h2 class="card__title">{{ $service->name }}</h2>
+                <a href="{{ route('services.show', $service->id) }}">
+                    {{ $service->name }}
+                </a>
 
                 @if ($service->description)
                     <p class="card__description">{{ $service->description }}</p>

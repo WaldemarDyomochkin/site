@@ -11,6 +11,13 @@ class ServiceController extends Controller
     {
         $services = Service::where('is_active', true)->get();
 
-        return view('services.index', ['services' => $services]);
+        return view('services.index', compact('services'));
+    }
+
+    public function show(int $id): View
+    {
+        $service = Service::FindOrFail($id);
+
+        return view('services.show', compact('service'));
     }
 }
