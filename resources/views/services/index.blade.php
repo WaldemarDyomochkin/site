@@ -4,8 +4,10 @@
 
 @section('content')
 <div class="container">
+    <div class="services-header">
     <h1>Наши услуги</h1>
-
+    <a href="{{ route('services.create') }}" class="btn btn--primary">Добавить услугу</a>
+    </div>
     <div class="cards-grid">
         @foreach ($services as $service)
             <div class="card">
