@@ -33,6 +33,7 @@
 
         @if ($service->is_active)
             <a href="#" class="btn btn--primary">Заказать услугу</a>
+            <a href="{{ route('services.edit', $service) }}" class="btn btn--primary">Редактировать</a>
         @else
             <button class="btn btn--disabled" disabled>Временно недоступна</button>
         @endif
