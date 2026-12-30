@@ -30,10 +30,16 @@
         <div class="service-card__price">
             {{ number_format($service->price, 2, ',', ' ') }} ₽
         </div>
-
+        <div class="service-card-btn">
         @if ($service->is_active)
             <a href="#" class="btn btn--primary">Заказать услугу</a>
             <a href="{{ route('services.edit', $service) }}" class="btn btn--primary">Редактировать</a>
+            <form action="{{ route('services.destroy', $service) }}" method="POST"
+                onsubmit="return confirm('Удалить услугу «{{ $service->name }}»?');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn--danger">Удалить</button>
+            </form>
         @else
             <button class="btn btn--disabled" disabled>Временно недоступна</button>
         @endif

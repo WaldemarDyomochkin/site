@@ -288,3 +288,19 @@ footer {
 .btn--disabled:hover {
     background: #d5d5d5;
 }
+
+/* Кнопка удаления в форме услуг */
+
+.btn--danger {
+    background: #c0392b;
+    color: #fff;
+}
+
+.btn--danger:hover {
+    background: #a93226;
+}
+
+.service-card-btn {
+    display: flex;
+    gap: 12px;
+}

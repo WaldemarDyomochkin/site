@@ -46,4 +46,11 @@ class ServiceController extends Controller
         ->route('services.show', $service)
         ->with('success', 'Услуга обновлена');
     }
+
+    public function destroy(Service $service)
+    {
+        $service->delete();
+
+        return redirect()->route('services.index');
+    }
 }
